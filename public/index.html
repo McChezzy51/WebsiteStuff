@@ -314,10 +314,23 @@
 
         .poll-result-row {
             display: grid;
-            grid-template-columns: 160px 1fr 60px;
+            grid-template-columns: 160px 1fr 60px 60px;
             align-items: center;
             gap: 10px;
             margin-top: 8px;
+        }
+
+        .poll-vote-count {
+            color: #6c757d;
+            font-size: 0.85rem;
+            text-align: right;
+        }
+
+        .poll-total-votes {
+            text-align: center;
+            margin-top: 12px;
+            color: #6c757d;
+            font-size: 0.9rem;
         }
 
         .poll-result-bar {
@@ -1026,11 +1039,12 @@
                         <div>${label}</div>
                         <div class="poll-result-bar"><div class="poll-result-fill" style="width: ${pct}%"></div></div>
                         <div>${pct}%</div>
+                        <div class="poll-vote-count">${count} vote${count !== 1 ? 's' : ''}</div>
                     </div>
                 `;
             }).join('');
 
-            container.innerHTML = rows;
+            container.innerHTML = rows + `<div class="poll-total-votes">${total} total vote${total !== 1 ? 's' : ''}</div>`;
         }
 
         function initPollListener() {
